@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Music Life</string>
+    <string name="tile_now_playing">Music Life Now Playing</string>
+    <string name="tile_now_playing_desc">View and control currently playing track on Music Life</string>
+    <string name="complication_now_playing">Music Life</string>
+    <string name="watch_only">This is the Music Life app for watches. Install the phone version of Music Life on this device.</string>
+</resources>
