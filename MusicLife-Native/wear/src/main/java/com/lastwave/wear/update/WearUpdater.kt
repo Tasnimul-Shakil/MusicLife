@@ -77,30 +77,6 @@ internal class WearUpdater(private val context: Context, private val http: OkHtt
     fun lookForUpdate(asked: Boolean = false) {
         // Upstream Clash-Projects auto-update check disabled for personal Music Life builds.
         state.update { it.copy(checking = false, upToDate = true, version = null, asset = null, error = null) }
-        return
-        val now = SystemClock.elapsedRealtime()
-        if (state.value.let { it.checking || it.progress != null || it.installing }) return
-        if (!asked && checkedAtMs > 0L && now - checkedAtMs < TWELVE_HOURS_MS) return
-        state.update { it.copy(checking = true, error = null) }
-        scope.launch {
-            runCatching {
-                val request = Request.Builder().url(LATEST_RELEASE)
-                    .header("Accept", "application/vnd.github.v3+json").header("User-Agent", "LastWave-Wear").build()
-                http.newCall(request).execute().use { response ->
-                    check(response.isSuccessful) { "HTTP ${response.code}" }
-                    json.decodeFromString<GitHubRelease>(response.body?.string().orEmpty())
-                }
-            }.onSuccess { release ->
-                checkedAtMs = now
-                val newer = ReleaseChecks.isNewerVersion(release.tag, BuildConfig.VERSION_NAME)
-                val asset = release.assets.forWatch(context.packageName).takeIf { newer }
-                if (!newer) folder.deleteRecursively()
-                state.value = WearUpdateState(upToDate = !newer, version = release.tag.trimStart('v', 'V').takeIf { newer }, asset = asset)
-            }.onFailure { error ->
-                Log.w(TAG, "Could not look for an update", error)
-                state.update { it.copy(checking = false, error = "Could not look for a new version".takeIf { asked }) }
-            }
-        }
     }
 
     fun install() {

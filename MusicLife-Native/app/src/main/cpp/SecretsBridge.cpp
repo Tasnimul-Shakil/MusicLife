@@ -222,6 +222,7 @@ static bool verifyCallerSignature(JNIEnv* env, jobject context, uint8_t outCertS
     // Package allowlist: standard client + vivo Origin Island build.
     const char* pkgChars = env->GetStringUTFChars(packageName, nullptr);
     bool pkgOk = pkgChars && (
+        strcmp(pkgChars, "com.musiclife.app") == 0 ||
         strcmp(pkgChars, "com.lastwave.app") == 0 ||
         strcmp(pkgChars, "com.tencent.qqmusic") == 0
     );

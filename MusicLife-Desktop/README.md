@@ -2,9 +2,9 @@
 
 <img src="LastWave_Desktop_v7_1440p.png" alt="LastWave Desktop Banner" width="100%" style="border-radius: 16px;" />
 
-<h1>LastWave</h1>
+<h1>Music Life Desktop</h1>
 
-**YouTube Client built with Rust & Tauri — infinite customization via community plugins.**
+**Personal YouTube Music Desktop Client (based on LastWave) — built with Rust & Tauri.**
 
 <p align="center">
   <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />

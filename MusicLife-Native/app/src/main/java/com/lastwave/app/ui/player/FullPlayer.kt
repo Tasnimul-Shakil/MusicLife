@@ -491,9 +491,9 @@ internal fun FullPlayer(
     val showSyncedVideo by syncedVideoVm.isVideoActive.collectAsStateWithLifecycle()
     val syncedVideoState by syncedVideoVm.uiState.collectAsStateWithLifecycle()
     val entry = track.videoEntry()
-    val canWatchVideo = !syncedVideoVm.isVideoUnavailableFor(track, syncedVideoState)
-    val showModeSwitch = currentTab == FullPlayerTab.NOW_PLAYING && showSongVideoSwitch &&
-        track.mediaType == com.lastwave.app.playback.MediaType.SONG && canWatchVideo
+    // Video mode & preloading disabled for Music Life builds.
+    val canWatchVideo = false
+    val showModeSwitch = false
     var videoFullBleedOverride by remember(entry, musicVideoFullBleed) { mutableStateOf<Boolean?>(null) }
     val effectiveVideoFullBleed = videoFullBleedOverride ?: musicVideoFullBleed
     var isVideoFullscreen by remember(entry) { mutableStateOf(false) }
@@ -513,12 +513,7 @@ internal fun FullPlayer(
             android.widget.Toast.makeText(textContext, R.string.video_stream_unavailable, android.widget.Toast.LENGTH_SHORT).show()
         }
     }
-    LaunchedEffect(entry) {
-        if (track.startInVideoMode || track.artworkUrl?.startsWith("file://") == true) return@LaunchedEffect
-        // Waits out rapid skips, so only a song the user stays on spends the lookup.
-        delay(VIDEO_PRELOAD_DELAY_MS)
-        if (!syncedVideoVm.isVideoActive.value) syncedVideoVm.preloadVideo(track)
-    }
+    // Video preloading disabled for Music Life builds.
     // This full bleed is the single-column (portrait) hero. The two-column
     // landscape layout draws its own full-bleed art pane on the left
     // (LandscapeArtworkPane), so the portrait hero must not paint behind it.

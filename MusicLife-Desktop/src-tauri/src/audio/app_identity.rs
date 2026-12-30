@@ -8,7 +8,7 @@
 //! unpackaged apps.
 
 /// Same as the bundle identifier, which Tauri's installer stamps on its Start Menu shortcut.
-pub const APP_USER_MODEL_ID: &str = "com.lastwave.lastwave-desktop";
+pub const APP_USER_MODEL_ID: &str = "com.musiclife.desktop";
 
 #[cfg(windows)]
 pub fn install(support_dir: &std::path::Path) {
@@ -54,7 +54,7 @@ pub fn install(support_dir: &std::path::Path) {
             let bytes = std::slice::from_raw_parts(wide.as_ptr() as *const u8, wide.len() * 2);
             let _ = RegSetValueExW(key, &HSTRING::from(name), 0, REG_SZ, Some(bytes));
         };
-        set("DisplayName", "LastWave");
+        set("DisplayName", "Music Life");
         set("IconUri", &icon.to_string_lossy());
         let _ = RegCloseKey(key);
     }

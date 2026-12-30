@@ -9,7 +9,7 @@
          four bars in the official logo. Used as the adaptive icon's
          background layer, paired with ic_launcher_foreground for the bars. -->
     <color name="ic_launcher_background">#FF0C0F14</color>
-    <color name="splash_logo_foreground">#FF012226</color>
+    <color name="splash_logo_foreground">#FFFFFFFF</color>
     <color name="ic_launcher_background_desktop">#FFBFF30C</color>
     <color name="ic_launcher_background_white">#FFFFFFFF</color>
     <color name="ic_launcher_background_black">#FF000000</color>

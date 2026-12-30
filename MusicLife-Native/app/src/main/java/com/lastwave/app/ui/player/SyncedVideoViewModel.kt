@@ -144,7 +144,7 @@ class SyncedVideoViewModel @Inject constructor(
         preloadJob?.cancel()
         dismissVideoPicker()
         if (currentKey?.first != entry) clearVideo()
-        _isVideoActive.value = entry?.startInVideoMode == true
+        _isVideoActive.value = false
     }
 
     private fun clearVideo() {
@@ -161,14 +161,8 @@ class SyncedVideoViewModel @Inject constructor(
     }
 
     fun setVideoActive(active: Boolean) {
-        _isVideoActive.value = active
-        if (active) {
-            val nowMs = System.currentTimeMillis()
-            viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-                videoPrefs.edit().putLong(PREF_VIDEO_LAST_USED_MS, nowMs).apply()
-            }
-            startAlignmentIfNeeded()
-        }
+        // Video playback is disabled for Music Life builds.
+        _isVideoActive.value = false
     }
 
     internal fun stateFor(track: PlayableTrack, state: SyncedVideoUiState): SyncedVideoUiState =
@@ -177,22 +171,9 @@ class SyncedVideoViewModel @Inject constructor(
     fun isVideoUnavailableFor(track: PlayableTrack, state: SyncedVideoUiState): Boolean =
         state is SyncedVideoUiState.Error && state.noMatchingVideo && currentKey?.first == track.videoEntry()
 
-    /** Readies the video before the tap, only for people likely to want one. */
+    /** Video preloading is disabled for Music Life builds. */
     fun preloadVideo(track: PlayableTrack) {
         preloadJob?.cancel()
-        preloadJob = viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-            val lastUsedMs = videoPrefs.getLong(PREF_VIDEO_LAST_USED_MS, -1L).takeIf { it >= 0L }
-            val batterySaverOn = appContext.getSystemService(android.os.PowerManager::class.java)?.isPowerSaveMode == true
-            val preload = shouldPreloadVideo(lastUsedMs, System.currentTimeMillis(), batterySaverOn)
-            Log.i(TAG, "Preload ${if (preload) "started" else "skipped"} for '${track.title}' (lastUsed=$lastUsedMs batterySaver=$batterySaverOn)")
-            if (preload) {
-                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
-                    if (kotlin.coroutines.coroutineContext[kotlinx.coroutines.Job]?.isActive == true) {
-                        loadVideo(track)
-                    }
-                }
-            }
-        }
     }
 
     /** Downloads a few MB, so it waits for an open video unless the network is unmetered. */
